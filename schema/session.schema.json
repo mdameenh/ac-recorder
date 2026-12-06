@@ -1,0 +1,237 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/ac-recorder/session.schema.json",
+  "title": "Assetto Corsa session file",
+  "description": "Session metadata, written once and updated after every lap. status is 'recording' until the session ends; a file still 'recording' after the game closed means the recorder was killed.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "session",
+    "source",
+    "recorder",
+    "units",
+    "status",
+    "ended_at",
+    "end_reason",
+    "restarts",
+    "laps",
+    "discarded",
+    "discarded_total"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "session": {
+      "type": "object",
+      "required": [
+        "session_id",
+        "type",
+        "track",
+        "layout",
+        "car",
+        "started_at"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "session_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "type": {
+          "enum": [
+            "practice",
+            "race"
+          ]
+        },
+        "track": {
+          "type": "string",
+          "minLength": 1
+        },
+        "layout": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "car": {
+          "type": "string",
+          "minLength": 1
+        },
+        "started_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "raw_session_type",
+        "raw_session_type_name",
+        "sm_version",
+        "ac_version",
+        "track_length_m",
+        "penalties_enabled"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "raw_session_type": {
+          "type": "integer"
+        },
+        "raw_session_type_name": {
+          "type": "string"
+        },
+        "sm_version": {
+          "type": "string"
+        },
+        "ac_version": {
+          "type": "string"
+        },
+        "track_length_m": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "penalties_enabled": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      }
+    },
+    "recorder": {
+      "type": "object",
+      "required": [
+        "version",
+        "sample_rate_hz",
+        "channel_groups",
+        "lap_policy"
+      ],
+      "properties": {
+        "version": {
+          "type": "string"
+        },
+        "sample_rate_hz": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "channel_groups": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "lap_policy": {
+          "type": "object"
+        }
+      }
+    },
+    "units": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "status": {
+      "enum": [
+        "recording",
+        "complete"
+      ]
+    },
+    "ended_at": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "end_reason": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "restarts": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "laps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "file",
+          "lap_id",
+          "number",
+          "run",
+          "lap_time_ms"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "file": {
+            "type": "string",
+            "pattern": "^lap_[0-9]{3,}\\.json$"
+          },
+          "lap_id": {
+            "type": "string"
+          },
+          "number": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "run": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "lap_time_ms": {
+            "type": "integer",
+            "exclusiveMinimum": 0
+          }
+        }
+      }
+    },
+    "discarded": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "number",
+          "run",
+          "reason",
+          "lap_time_ms"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "number": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "run": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "reason": {
+            "type": "string"
+          },
+          "lap_time_ms": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "detail": {
+            "type": "string",
+            "description": "Why the lap was discarded, with the numbers"
+          }
+        }
+      }
+    },
+    "discarded_total": {
+      "type": "integer",
+      "minimum": 0
+    }
+  }
+}

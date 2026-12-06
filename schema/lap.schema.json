@@ -1,0 +1,226 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/ac-recorder/lap.schema.json",
+  "title": "Assetto Corsa lap file",
+  "description": "One kept lap: session identity, lap summary and column-oriented telemetry rows. Row length must equal columns length (checked by `recorder validate`, not expressible here). Canonical schema; ac-dashboard keeps a copy.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "session",
+    "lap",
+    "columns",
+    "samples"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "session": {
+      "type": "object",
+      "required": [
+        "session_id",
+        "type",
+        "track",
+        "layout",
+        "car",
+        "started_at"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "session_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "type": {
+          "enum": [
+            "practice",
+            "race"
+          ]
+        },
+        "track": {
+          "type": "string",
+          "minLength": 1
+        },
+        "layout": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "car": {
+          "type": "string",
+          "minLength": 1
+        },
+        "started_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "lap": {
+      "type": "object",
+      "required": [
+        "lap_id",
+        "number",
+        "run",
+        "lap_time_ms",
+        "sector_times_ms",
+        "sample_count",
+        "completed_at",
+        "validity"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "lap_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "number": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "The game's lap number"
+        },
+        "run": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "1 + session restarts before this lap"
+        },
+        "lap_time_ms": {
+          "type": "integer",
+          "exclusiveMinimum": 0
+        },
+        "sector_times_ms": {
+          "type": "array",
+          "items": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "description": "As reported by the game (per-sector vs cumulative not yet verified); null where not reliably read"
+        },
+        "sample_count": {
+          "type": "integer",
+          "minimum": 2
+        },
+        "completed_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "validity": {
+          "type": "object",
+          "required": [
+            "game_flag",
+            "policy",
+            "max_tyres_out",
+            "penalty_added_s",
+            "game_best_improved"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "game_flag": {
+              "type": [
+                "boolean",
+                "null"
+              ],
+              "description": "Always null: AC exposes no lap-validity flag"
+            },
+            "policy": {
+              "type": "string"
+            },
+            "max_tyres_out": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0,
+              "maximum": 4
+            },
+            "penalty_added_s": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "game_best_improved": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            }
+          }
+        },
+        "quality": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "description": "Recording quality evidence: how far into the lap the first sample is (a standing start or a late recorder start shows here) and the longest step of the game lap timer between samples",
+          "required": [
+            "start_offset_ms",
+            "max_sample_gap_ms"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "start_offset_ms": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "max_sample_gap_ms": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        }
+      }
+    },
+    "columns": {
+      "type": "array",
+      "minItems": 2,
+      "uniqueItems": true,
+      "prefixItems": [
+        {
+          "const": "elapsed_ms"
+        },
+        {
+          "const": "distance_m"
+        }
+      ],
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_]*$"
+      }
+    },
+    "samples": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "array",
+        "minItems": 2,
+        "prefixItems": [
+          {
+            "type": "integer",
+            "minimum": 0
+          },
+          {
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        ],
+        "items": {
+          "type": [
+            "number",
+            "integer",
+            "boolean",
+            "string",
+            "null"
+          ]
+        }
+      }
+    }
+  }
+}
