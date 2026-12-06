@@ -81,12 +81,3 @@ schema/    lap.schema.json  session.schema.json   (canonical; ac-dashboard keeps
 tests/     186 tests with a fake game, a synthetic lap stream and a fake kernel32
 docs/      channels.md (generated)  laps.md (policy, file format, crash safety)
 ```
-
-## Known limits
-
-- Lap validity is a heuristic (AC has no validity flag); see `docs/laps.md`.
-- Unverified until the live check: race lap 1 from the grid, the steering,
-  tyre-wear, damage and G-axis units, and `distance_traveled_m` (it read 17 km at lap 0, so it looks
-  cumulative; it is not used for anything).
-- Game exit is detected indirectly (packets stop and the mapping can no longer be re-opened).
-- Session restarts are detected by the lap counter dropping.
