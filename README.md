@@ -3,11 +3,6 @@
 Records Assetto Corsa laps from shared memory into JSON files. This is the recorder repo; the web
 dashboard lives in `ac-dashboard`. See `PROJECT_SPEC.md`.
 
-**Status:** R-01/R-02 (connection, classification, telemetry) verified against the real game for
-static metadata and struct layout. R-03 (lap detection), R-04 (JSON files) and R-05 (validation
-tool) are implemented and unit-tested against a simulated game, **but not yet run against real
-laps**; the checklist below is how that gets proven. The tray UI is not built yet.
-
 ## Setup (Windows 11)
 
 ```powershell
