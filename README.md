@@ -65,14 +65,3 @@ The same lines are in `logs\recorder.log` (search for `session lap`). The reason
 - `track_limits` / `penalty`: the validity heuristic (see `docs/laps.md`).
 
 A lap that starts a second or two before the recorder's first sample (a standing start) is kept.
-
-## Layout
-
-```
-recorder/  shm_layout.py ac_shared_memory.py  session_detector.py (R-01)  channels.py telemetry_sampler.py (R-02)
-           lap_detector.py (R-03)  json_writer.py recording.py (R-04)  validate.py (R-05)
-           runner.py simulator.py main.py
-schema/    lap.schema.json  session.schema.json   (canonical; ac-dashboard keeps a copy)
-tests/     186 tests with a fake game, a synthetic lap stream and a fake kernel32
-docs/      channels.md (generated)  laps.md (policy, file format, crash safety)
-```
