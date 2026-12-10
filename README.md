@@ -88,6 +88,7 @@ The tray menu shows the last lap's outcome, and `logs\recorder.log` has every de
 - `track_limits` / `penalty`: the validity heuristic (more than 2 tyres out, or a penalty).
 
 A lap that starts a second or two before the recorder's first sample (a standing start) is kept.
+<<<<<<< HEAD
 
 ## Layout
 
@@ -110,3 +111,5 @@ docs/      channels.md (generated)  laps.md (policy, file format, crash safety)
 - Session restarts are detected by the lap counter dropping.
 - The tray and the Windows exe have been exercised with tests and a simulated game only; run it once
   against the real game before relying on it.
+=======
+>>>>>>> fd135dd273114537727017234066060511e36613
