@@ -1,6 +1,15 @@
+# environments and caches
 .venv/
 __pycache__/
+*.pyc
 .pytest_cache/
-logs/
+
+# runtime output
 data/
+logs/
 *.jsonl
+
+# packaging
+build/
+dist/
+*.spec

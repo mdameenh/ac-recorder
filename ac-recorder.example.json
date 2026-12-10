@@ -1,0 +1,7 @@
+{
+  "data_dir": "data",
+  "sample_rate_hz": 20,
+  "max_tyres_out": 2,
+  "min_lap_time_ms": 10000,
+  "log_level": "INFO"
+}
